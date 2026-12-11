@@ -1,0 +1,63 @@
+# rodrigo9541 · 2026-12-08
+# Diario de bordo: ultima peca do quebra-cabeca. Esse bundle empacota o codigo
+# num wheel e sobe o job pro Databricks sozinho. No dia que isso funcionou de
+# primeira eu quase chorei. Deploy day, bora que bora. 🇧🇷
+# Databricks Asset Bundle: builds the wheel and deploys the medallion job.
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+bundle:
+  name: aws-databricks-lakehouse
+
+artifacts:
+  lakehouse_wheel:
+    type: whl
+    path: .
+    build: python -m build --wheel
+
+variables:
+  catalog:
+    description: Unity Catalog catalog created by terraform/
+    default: lakehouse_dev
+  landing_path:
+    default: s3://orders-lakehouse-dev-lake/landing/orders
+
+resources:
+  jobs:
+    lakehouse_medallion:
+      name: lakehouse-medallion-${bundle.target}
+      max_concurrent_runs: 4
+      tasks:
+        - task_key: run_step
+          job_cluster_key: etl
+          python_wheel_task:
+            package_name: lakehouse
+            entry_point: lakehouse-job
+            parameters:
+              - --step=bronze
+              - --batch-id={{job.start_time.iso_date}}
+              - --database=${var.catalog}.sales
+              - --landing-path=${var.landing_path}
+          libraries:
+            - whl: ./dist/*.whl
+      job_clusters:
+        - job_cluster_key: etl
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: i3.xlarge
+            data_security_mode: SINGLE_USER
+            autoscale:
+              min_workers: 1
+              max_workers: 4
+            aws_attributes:
+              availability: SPOT_WITH_FALLBACK
+              first_on_demand: 1
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      catalog: lakehouse_prod
+      landing_path: s3://orders-lakehouse-prod-lake/landing/orders
