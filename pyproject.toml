@@ -1,3 +1,6 @@
+# rodrigo9541 · 2026-11-20
+# Diario de bordo: configurando o empacotamento. As deps do Spark ficam de fora
+# de proposito (o Databricks ja traz as dele). Menos briga de versao no deploy.
 [build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
