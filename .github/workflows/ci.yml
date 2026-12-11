@@ -1,3 +1,6 @@
+# rodrigo9541 · 2026-12-03
+# Diario de bordo: pra eu nao quebrar nada sem perceber. Roda ruff, pytest e
+# valida o terraform a cada push. Aquele verdinho no PR e a melhor sensacao. :)
 name: ci
 
 on:
