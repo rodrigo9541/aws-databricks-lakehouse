@@ -1,0 +1,7 @@
+{"order_id": "1001", "customer_id": "C-17", "country": "br", "status": "placed", "amount": "249.90", "currency": "BRL", "order_ts": "2024-06-01T09:12:00Z", "updated_at": "2024-06-01T09:12:00Z"}
+{"order_id": "1001", "customer_id": "C-17", "country": "BR", "status": "SHIPPED", "amount": "249.90", "currency": "BRL", "order_ts": "2024-06-01T09:12:00Z", "updated_at": "2024-06-01T15:40:00Z"}
+{"order_id": "1002", "customer_id": "C-03", "country": "US", "status": "DELIVERED", "amount": "89.00", "currency": "USD", "order_ts": "2024-06-01T10:05:00Z", "updated_at": "2024-06-01T18:00:00Z"}
+{"order_id": "1003", "customer_id": "C-44", "country": "de", "status": "placed", "amount": "120.00", "currency": "EUR", "order_ts": "2024-06-01T11:30:00Z", "updated_at": "2024-06-01T11:30:00Z"}
+{"order_id": "1004", "customer_id": "C-03", "country": "US", "status": "CANCELLED", "amount": "35.50", "currency": "USD", "order_ts": "2024-06-01T12:00:00Z", "updated_at": "2024-06-01T12:20:00Z"}
+{"order_id": "1005", "customer_id": null, "country": "US", "status": "PLACED", "amount": "-10", "currency": "USD", "order_ts": "2024-06-01T13:00:00Z", "updated_at": "2024-06-01T13:00:00Z"}
+{"order_id": "1006", "customer_id": "C-51", "country": "MX", "status": "PLACED", "amount": "540.00", "currency": "MXN", "order_ts": "2024-06-01T16:45:00Z", "updated_at": "2024-06-01T16:45:00Z"}
