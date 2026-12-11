@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+spark-warehouse/
+metastore_db/
+derby.log
+.pytest_cache/
+.ruff_cache/
+.terraform/
+*.tfstate*
+.databricks/
+.dagster_home/
