@@ -1,3 +1,6 @@
+# rodrigo9541 · 2026-12-02
+# Diario de bordo: testezinho rapido so pra garantir que o Dagster carrega os
+# assets certos. Pequeno, mas ja me pegou um import quebrado uma vez. Vale ouro.
 from lakehouse.orchestration import defs
 
 
